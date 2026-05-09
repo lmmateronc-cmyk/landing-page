@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --periwinkle: #788DD7;
+  --blue:       #6475B3;
+  --slate:      #4D5A8A;
+  --navy:       #364061;
+  --deep:       #1F2538;
+  --frost:      #E8ECFF;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--deep);
+  color: var(--frost);
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-periwinkle text-deep font-semibold px-8 py-3 rounded-full hover:bg-[#8fa0e0] transition-all duration-300 shadow-lg shadow-periwinkle/20 hover:scale-105;
+  }
+  .btn-outline {
+    @apply border border-periwinkle/30 text-periwinkle px-8 py-3 rounded-full hover:bg-periwinkle hover:text-deep transition-all duration-300 hover:scale-105;
+  }
+  .section-title {
+    @apply font-serif text-4xl md:text-6xl font-bold text-frost mb-6 leading-[1.1];
+  }
+  .section-subtitle {
+    @apply text-periwinkle text-xs uppercase tracking-[0.3em] font-bold mb-4 block;
+  }
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl;
+  }
+  .organic-blob {
+    clip-path: url(#blob-mask);
+  }
+}
+
+/* Custom animations and utilities */
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-periwinkle via-frost to-blue;
+}
+
+.bg-mesh {
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(120, 141, 215, 0.15) 0, transparent 50%), 
+    radial-gradient(at 100% 0%, rgba(100, 117, 179, 0.15) 0, transparent 50%);
+}
